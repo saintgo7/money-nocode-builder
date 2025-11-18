@@ -1,0 +1,104 @@
+{
+  "pricing": "요금제",
+  "pricingPlans": "요금제 안내",
+  "choosePlan": "플랜 선택",
+  "selectPlan": "플랜 선택하기",
+  "currentPlan": "현재 플랜",
+  "upgradePlan": "플랜 업그레이드",
+  "downgradePlan": "플랜 다운그레이드",
+  "changePlan": "플랜 변경",
+  "monthlyBilling": "월간 결제",
+  "yearlyBilling": "연간 결제",
+  "saveWithYearly": "연간 결제 시 할인",
+  "perMonth": "/월",
+  "perYear": "/년",
+  "free": "무료",
+  "starter": "스타터",
+  "pro": "프로",
+  "enterprise": "엔터프라이즈",
+  "freePlan": {
+    "name": "무료",
+    "price": "0",
+    "description": "개인 프로젝트와 학습에 완벽",
+    "features": [
+      "3개 프로젝트",
+      "10 GB 저장공간",
+      "기본 템플릿",
+      "커뮤니티 지원",
+      "기본 분석"
+    ]
+  },
+  "starterPlan": {
+    "name": "스타터",
+    "price": "19",
+    "description": "작은 팀과 스타트업에 적합",
+    "features": [
+      "10개 프로젝트",
+      "50 GB 저장공간",
+      "모든 템플릿 접근",
+      "우선 지원",
+      "고급 분석",
+      "커스텀 도메인",
+      "팀 협업"
+    ]
+  },
+  "proPlan": {
+    "name": "프로",
+    "price": "49",
+    "description": "전문가와 성장하는 비즈니스를 위한",
+    "features": [
+      "무제한 프로젝트",
+      "200 GB 저장공간",
+      "프리미엄 템플릿",
+      "프리미티 지원",
+      "고급 AI 기능",
+      "화이트 레이블",
+      "API 접근",
+      "SSO 인증"
+    ]
+  },
+  "enterprisePlan": {
+    "name": "엔터프라이즈",
+    "price": "문의",
+    "description": "대규모 조직을 위한 맞춤 솔루션",
+    "features": [
+      "무제한 프로젝트",
+      "무제한 저장공간",
+      "전담 지원",
+      "SLA 보장",
+      "온프레미스 옵션",
+      "맞춤 통합",
+      "고급 보안",
+      "전담 계정 관리자"
+    ]
+  },
+  "getStarted": "시작하기",
+  "startFreeTrial": "무료 체험 시작",
+  "contactSales": "영업팀 문의",
+  "trialDays": "14일 무료 체험",
+  "noCreditCard": "신용카드 필요 없음",
+  "cancelAnytime": "언제든지 취소 가능",
+  "allPlansInclude": "모든 플랜 포함 사항",
+  "compareFeatures": "기능 비교",
+  "frequentlyAsked": "자주 묻는 질문",
+  "faq": {
+    "q1": "무료 체험은 어떻게 작동하나요?",
+    "a1": "14일 동안 프로 플랜의 모든 기능을 무료로 사용할 수 있습니다. 신용카드가 필요하지 않으며 언제든지 취소할 수 있습니다.",
+    "q2": "나중에 플랜을 변경할 수 있나요?",
+    "a2": "네! 계정 설정에서 언제든지 플랜을 업그레이드하거나 다운그레이드할 수 있습니다.",
+    "q3": "어떤 결제 수단을 받나요?",
+    "a3": "모든 주요 신용카드, PayPal, 그리고 엔터프라이즈 플랜의 경우 송금을 받습니다.",
+    "q4": "설정 비용이 있나요?",
+    "a4": "아니요, 설정 비용은 전혀 없습니다. 선택한 플랜에 대해서만 비용을 지불하면 됩니다.",
+    "q5": "환불이 가능한가요?",
+    "a5": "네, 모든 유료 플랜에 대해 30일 환불 보장을 제공합니다."
+  },
+  "billingCycle": "결제 주기",
+  "nextBillingDate": "다음 결제일",
+  "cancelSubscription": "구독 취소",
+  "resumeSubscription": "구독 재개",
+  "updatePayment": "결제 정보 업데이트",
+  "paymentMethod": "결제 수단",
+  "invoiceHistory": "청구서 내역",
+  "downloadInvoice": "청구서 다운로드"
+}
