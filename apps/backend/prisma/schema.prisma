@@ -1,0 +1,223 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  password      String
+  emailVerified DateTime?
+  image         String?
+  tier          Tier      @default(FREE)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projects      Project[]
+  templates     Template[]
+  subscriptions Subscription[]
+  apiKeys       ApiKey[]
+
+  @@index([email])
+}
+
+enum Tier {
+  FREE
+  STARTER
+  PRO
+  ENTERPRISE
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  template    String
+  status      ProjectStatus @default(DRAFT)
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  files       File[]
+  deployments Deployment[]
+  collaborators Collaborator[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+enum ProjectStatus {
+  DRAFT
+  BUILDING
+  READY
+  DEPLOYED
+  ERROR
+}
+
+model File {
+  id        String   @id @default(cuid())
+  path      String
+  content   String   @db.Text
+  language  String
+  size      Int      @default(0)
+
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([projectId, path])
+  @@index([projectId])
+}
+
+model Template {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  category    String
+  preview     String?
+  price       Int      @default(0) // in cents
+  featured    Boolean  @default(false)
+
+  authorId    String?
+  author      User?    @relation(fields: [authorId], references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  files       TemplateFile[]
+  purchases   TemplatePurchase[]
+
+  @@index([category])
+  @@index([featured])
+}
+
+model TemplateFile {
+  id         String   @id @default(cuid())
+  path       String
+  content    String   @db.Text
+  language   String
+
+  templateId String
+  template   Template @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@unique([templateId, path])
+  @@index([templateId])
+}
+
+model TemplatePurchase {
+  id         String   @id @default(cuid())
+
+  templateId String
+  template   Template @relation(fields: [templateId], references: [id])
+
+  userId     String
+
+  price      Int
+
+  createdAt  DateTime @default(now())
+
+  @@index([templateId])
+  @@index([userId])
+}
+
+model Deployment {
+  id          String   @id @default(cuid())
+  url         String
+  platform    String   // vercel, railway, etc
+  status      DeploymentStatus @default(PENDING)
+
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([projectId])
+  @@index([status])
+}
+
+enum DeploymentStatus {
+  PENDING
+  BUILDING
+  READY
+  ERROR
+  CANCELED
+}
+
+model Subscription {
+  id                String    @id @default(cuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  stripeCustomerId      String?   @unique
+  stripeSubscriptionId  String?   @unique
+  stripePriceId         String?
+  stripeCurrentPeriodEnd DateTime?
+
+  status            SubscriptionStatus @default(ACTIVE)
+
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
+  PAST_DUE
+  PAUSED
+}
+
+model ApiKey {
+  id        String   @id @default(cuid())
+  name      String
+  key       String   @unique
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+  @@index([key])
+}
+
+model Collaborator {
+  id        String   @id @default(cuid())
+
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  email     String
+  role      CollaboratorRole @default(VIEWER)
+
+  invitedAt DateTime @default(now())
+  acceptedAt DateTime?
+
+  @@unique([projectId, email])
+  @@index([projectId])
+  @@index([email])
+}
+
+enum CollaboratorRole {
+  OWNER
+  EDITOR
+  VIEWER
+}
