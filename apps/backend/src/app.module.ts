@@ -6,6 +6,8 @@ import { ProjectsModule } from './projects/projects.module';
 import { AuthModule } from './auth/auth.module';
 import { DeploymentModule } from './deployment/deployment.module';
 import { TemplatesModule } from './templates/templates.module';
+import { CollaborationModule } from './collaboration/collaboration.module';
+import { PaymentsModule } from './payments/payments.module';
 
 @Module({
   imports: [
@@ -24,6 +26,8 @@ import { TemplatesModule } from './templates/templates.module';
     AuthModule,
     DeploymentModule,
     TemplatesModule,
+    CollaborationModule,
+    PaymentsModule,
   ],
 })
 export class AppModule {}
