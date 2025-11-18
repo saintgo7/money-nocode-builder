@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:14-alpine
+    container_name: moneybuilder-db
+    environment:
+      POSTGRES_USER: moneybuilder
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-moneybuilder123}
+      POSTGRES_DB: moneybuilder
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - moneybuilder-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moneybuilder"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: moneybuilder-backend
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://moneybuilder:${DB_PASSWORD:-moneybuilder123}@postgres:5432/moneybuilder
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      JWT_SECRET: ${JWT_SECRET:-your-jwt-secret}
+      FRONTEND_URL: http://localhost:3000
+      PORT: 4000
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - moneybuilder-network
+    restart: unless-stopped
+    command: >
+      sh -c "
+        npx prisma migrate deploy &&
+        npx prisma db seed &&
+        node dist/main.js
+      "
+
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+    container_name: moneybuilder-frontend
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: http://backend:4000
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-your-nextauth-secret}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - moneybuilder-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  moneybuilder-network:
+    driver: bridge
