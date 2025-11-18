@@ -1,0 +1,54 @@
+{
+  "name": "SaaS Landing Page",
+  "category": "landing",
+  "description": "Modern SaaS landing page with pricing, features, and authentication",
+  "version": "1.0.0",
+  "features": [
+    "Hero Section with CTA",
+    "Feature Showcase",
+    "Pricing Tables",
+    "Testimonials",
+    "FAQ Section",
+    "Email Capture",
+    "Authentication",
+    "Analytics Integration",
+    "SEO Optimized",
+    "Mobile Responsive"
+  ],
+  "techStack": {
+    "frontend": "Next.js 14",
+    "styling": "TailwindCSS",
+    "auth": "NextAuth.js",
+    "database": "PostgreSQL",
+    "orm": "Prisma",
+    "email": "Resend"
+  },
+  "structure": {
+    "pages": [
+      "/",
+      "/pricing",
+      "/features",
+      "/about",
+      "/contact",
+      "/login",
+      "/signup",
+      "/dashboard"
+    ],
+    "components": [
+      "Hero",
+      "FeatureCard",
+      "PricingCard",
+      "Testimonial",
+      "FAQ",
+      "CTASection"
+    ],
+    "api": [
+      "/api/auth/[...nextauth]",
+      "/api/subscribe",
+      "/api/contact"
+    ]
+  },
+  "pricing": 0,
+  "estimatedBuildTime": "5 minutes",
+  "complexity": "beginner"
+}

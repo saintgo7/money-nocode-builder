@@ -1,0 +1,54 @@
+{
+  "name": "Admin Dashboard",
+  "category": "dashboard",
+  "description": "Full-featured admin dashboard with analytics, user management, and data visualization",
+  "version": "1.0.0",
+  "features": [
+    "Analytics Dashboard",
+    "User Management",
+    "Data Tables",
+    "Charts & Graphs",
+    "Settings Panel",
+    "Notifications",
+    "Search & Filters",
+    "Export Data",
+    "Role-based Access",
+    "Dark Mode"
+  ],
+  "techStack": {
+    "frontend": "Next.js 14",
+    "styling": "TailwindCSS",
+    "charts": "Recharts",
+    "tables": "TanStack Table",
+    "database": "PostgreSQL",
+    "orm": "Prisma"
+  },
+  "structure": {
+    "pages": [
+      "/dashboard",
+      "/dashboard/analytics",
+      "/dashboard/users",
+      "/dashboard/products",
+      "/dashboard/orders",
+      "/dashboard/settings",
+      "/dashboard/reports"
+    ],
+    "components": [
+      "Sidebar",
+      "StatCard",
+      "DataTable",
+      "ChartCard",
+      "UserCard",
+      "ActivityFeed"
+    ],
+    "api": [
+      "/api/dashboard/stats",
+      "/api/users",
+      "/api/analytics",
+      "/api/reports"
+    ]
+  },
+  "pricing": 19,
+  "estimatedBuildTime": "8 minutes",
+  "complexity": "intermediate"
+}

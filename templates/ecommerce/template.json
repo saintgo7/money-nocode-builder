@@ -1,0 +1,56 @@
+{
+  "name": "E-commerce Store",
+  "category": "ecommerce",
+  "description": "Full-featured online store with cart, checkout, and payment processing",
+  "version": "1.0.0",
+  "features": [
+    "Product Catalog",
+    "Shopping Cart",
+    "Stripe Integration",
+    "Order Management",
+    "Inventory Tracking",
+    "Customer Accounts",
+    "Wishlist",
+    "Product Reviews",
+    "Discount Codes",
+    "Admin Dashboard"
+  ],
+  "techStack": {
+    "frontend": "Next.js 14",
+    "styling": "TailwindCSS",
+    "database": "PostgreSQL",
+    "orm": "Prisma",
+    "payment": "Stripe",
+    "storage": "S3"
+  },
+  "structure": {
+    "pages": [
+      "/",
+      "/products",
+      "/products/[slug]",
+      "/cart",
+      "/checkout",
+      "/account",
+      "/orders",
+      "/admin"
+    ],
+    "components": [
+      "ProductCard",
+      "CartItem",
+      "CheckoutForm",
+      "ProductGallery",
+      "ReviewSection",
+      "OrderHistory"
+    ],
+    "api": [
+      "/api/products",
+      "/api/cart",
+      "/api/checkout",
+      "/api/orders",
+      "/api/webhooks/stripe"
+    ]
+  },
+  "pricing": 29,
+  "estimatedBuildTime": "10 minutes",
+  "complexity": "intermediate"
+}

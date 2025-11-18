@@ -1,0 +1,48 @@
+{
+  "name": "Modern Blog",
+  "category": "blog",
+  "description": "A full-featured blog with MDX support, SEO optimization, and comment system",
+  "version": "1.0.0",
+  "features": [
+    "MDX Blog Posts",
+    "SEO Optimization",
+    "Comment System",
+    "Tag & Category Management",
+    "RSS Feed",
+    "Dark Mode",
+    "Search Functionality",
+    "Social Sharing"
+  ],
+  "techStack": {
+    "frontend": "Next.js 14",
+    "styling": "TailwindCSS",
+    "content": "MDX",
+    "database": "PostgreSQL",
+    "orm": "Prisma"
+  },
+  "structure": {
+    "pages": [
+      "/",
+      "/blog",
+      "/blog/[slug]",
+      "/about",
+      "/contact"
+    ],
+    "components": [
+      "BlogCard",
+      "BlogPost",
+      "CommentSection",
+      "SearchBar",
+      "TagCloud"
+    ],
+    "api": [
+      "/api/posts",
+      "/api/posts/[id]",
+      "/api/comments",
+      "/api/search"
+    ]
+  },
+  "pricing": 0,
+  "estimatedBuildTime": "5 minutes",
+  "complexity": "beginner"
+}

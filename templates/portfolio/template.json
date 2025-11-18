@@ -1,0 +1,51 @@
+{
+  "name": "Developer Portfolio",
+  "category": "portfolio",
+  "description": "Professional portfolio website for developers and designers",
+  "version": "1.0.0",
+  "features": [
+    "Project Showcase",
+    "About Me Section",
+    "Skills & Technologies",
+    "Work Experience Timeline",
+    "Blog Integration",
+    "Contact Form",
+    "Testimonials",
+    "Dark Mode",
+    "Responsive Design",
+    "SEO Optimized"
+  ],
+  "techStack": {
+    "frontend": "Next.js 14",
+    "styling": "TailwindCSS + Framer Motion",
+    "content": "MDX",
+    "forms": "React Hook Form",
+    "email": "Resend"
+  },
+  "structure": {
+    "pages": [
+      "/",
+      "/about",
+      "/projects",
+      "/projects/[slug]",
+      "/blog",
+      "/blog/[slug]",
+      "/contact"
+    ],
+    "components": [
+      "Hero",
+      "ProjectCard",
+      "SkillsSection",
+      "Timeline",
+      "ContactForm",
+      "Testimonial"
+    ],
+    "api": [
+      "/api/contact",
+      "/api/projects"
+    ]
+  },
+  "pricing": 0,
+  "estimatedBuildTime": "4 minutes",
+  "complexity": "beginner"
+}
